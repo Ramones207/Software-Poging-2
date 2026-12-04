@@ -19,13 +19,15 @@ void Communicatie (void)
   {
     if(input.command_execute_flag == TRUE) // Bericht ontvangen en zorgt er voor dat er niet een nieuw bericht binnen kan komen.
 	    {
-            // printf("Ontvangen bericht: %s\r\n", input.line_rx_buffer); // test voor wat in de buffer komt
+            printf("Ontvangen bericht: %s\r\n", input.line_rx_buffer); // test voor wat in de buffer komt
 
             // hier moet de backspace fix komen te staan voor dat die hem copieerd naar de 2e buffer.
 
             strcpy(Test_Buffer, input.line_rx_buffer);
 
             memset(input.line_rx_buffer, 0, LINE_BUFLEN); // reset de buffer voor volgende bericht
-	    }
+            input.command_execute_flag = FALSE; // Reset flag wanneer bericht klaar is. zodat er een nieuw bericht kan ontvangen worden.
+
+          }
 
     }

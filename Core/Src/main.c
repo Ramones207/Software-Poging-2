@@ -134,7 +134,6 @@ int main(void)
     
     ParseData(Test_Buffer);
 
-    input.command_execute_flag = FALSE; // Reset flag wanneer bericht klaar is. zodat er een nieuw bericht kan ontvangen worden.
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
