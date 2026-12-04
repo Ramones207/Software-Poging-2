@@ -47,6 +47,7 @@ int ParseData(char* pString)
 		while(pTok != NULL)
 		{
 		pTok = strtok(NULL , ",");
+        pack.func = LINE;
 
 			switch(i)
 			{
