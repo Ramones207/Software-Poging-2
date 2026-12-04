@@ -13,6 +13,7 @@ Opdracht: SOFTON
 #include "String.h"
 #include "ctype.h"
 #include "stdlib.h"
+#include "stm32_ub_vga_screen.h"
 
 //automatisch teogevoegd door VS code:
 #include "stm32f4xx_hal.h"
@@ -62,7 +63,7 @@ int ParseData(char* pString)
 					pack.y1 = atoi(pTok);
 				break;
 				case 4:
-					pack.kleur = atoi(pTok);
+					pack.kleur = VGA_COL_RED
 				break;
 				case 5:
 					pack.dikte = atoi(pTok);
