@@ -37,7 +37,8 @@ add_executable(${CMAKE_PROJECT_NAME}
     Core/Src/Back.c
     Core/Inc/Back.h
     Core/Inc/Structure.h
-    Core/Inc/Middle.h)
+    Core/Inc/Middle.h
+    Core/Inc/Fonts.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
