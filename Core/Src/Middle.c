@@ -10,14 +10,125 @@ Opdracht: SOFTON
 #include "Middle.h"
 #include "Back.h"
 #include "Structure.h"
+#include "String.h"
+#include "ctype.h"
+#include "stdlib.h"
 
 //automatisch teogevoegd door VS code:
 #include "stm32f4xx_hal.h"
 #include <stdio.h>
+#include <string.h>
 #include <sys/_intsup.h>
 #include <stdarg.h>
 
+PACKAGE pack;
 
+
+int ParseData(char* pString)
+{
+	char command[10];
+	memset(command, '\0', 10);
+	int i = 0;
+	
+    char *pTok = strtok(pString, ",");
+    while (*pTok != '\0') 
+	{
+		command[i] = *pTok;
+		i++;
+		pTok++;
+	}
+	
+	
+	//check welk command corrosponeerd met de string
+	if(!strcmp(command, "LINE"))
+	{
+		int i = 0;
+		while(pTok != NULL)
+		{
+		pTok = strtok(NULL , ",");
+
+			switch(i)
+			{
+				case 0:
+					pack.x0 = atoi(pTok);
+				break;
+				case 1:
+					pack.y0 = atoi(pTok);
+				break;
+				case 2:
+					pack.x1 = atoi(pTok);
+				break; 
+				case 3:
+					pack.y1 = atoi(pTok);
+				break;
+				case 4:
+					pack.kleur = atoi(pTok);
+				break;
+				case 5:
+					pack.dikte = atoi(pTok);
+				break;
+			}
+			
+		i++;	
+		}
+	}
+	else if(!strcmp(command, "RECHTHOEK"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "TEKST"))
+	{
+		printf("CRAZY");
+	}
+	
+		if(!strcmp(command, "BITMAP"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "CLEARSCHERM"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "WACHT"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "HERHAAL"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "CIRKEL"))
+	{
+		printf("CRAZY");
+	}
+	
+	else if(!strcmp(command, "FIGUUR"))
+	{
+		printf("CRAZY");
+	}
+	
+	else
+	{
+		//error code, geen matched command
+	}
+
+    getPackage(&pack);
+
+    return 0;
+}
+
+
+/* Binnen deze functie wordt gekeken of alle waardes doorgegeven zijn die nodig zijn voor het aansturen van het beeldscherm,
+ zo niet, dan wordt er een error code gestuurd, dit is nog "1". als er een error wordt doorgegeven van het back-end, dan wordt deze 
+ naar het front-end gecommuniceerd.
+
+ als alles ok is, zullen de waardes die worden doorgegeven aan het pData struct omgezet worden naar hun daadwerkenlijke fucties uit back.h
+*/
 int getPackage(PACKAGE* pdata)
 {
     int errorMessage = 0;
@@ -99,6 +210,7 @@ int getPackage(PACKAGE* pdata)
 
 
 //black magic, hoeveelheid argumenten is variabel. documentatie voor ARGS is hier: https://www.geeksforgeeks.org/c/variadic-functions-in-c/
+//Functie checkt of er een waarde UNDEFINED is, zo niet dan passed alles, anders error.
 int checkUndefined(int a, ...)
 {
     va_list args;
