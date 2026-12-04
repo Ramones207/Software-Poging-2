@@ -1,5 +1,6 @@
 #include "Front.h"
 #include "main.h"
+#include "Middle.h"
 #include "string.h"
 
 char Test_Buffer[1024];
@@ -25,9 +26,12 @@ void Communicatie (void)
 
             strcpy(Test_Buffer, input.line_rx_buffer);
 
+            ParseData(Test_Buffer);
+
+            
             memset(input.line_rx_buffer, 0, LINE_BUFLEN); // reset de buffer voor volgende bericht
             input.command_execute_flag = FALSE; // Reset flag wanneer bericht klaar is. zodat er een nieuw bericht kan ontvangen worden.
-
+            
           }
 
     }

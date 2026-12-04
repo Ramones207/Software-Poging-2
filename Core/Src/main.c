@@ -132,7 +132,6 @@ int main(void)
   {
     Communicatie();
     
-    ParseData(Test_Buffer);
 
     /* USER CODE END WHILE */
 
