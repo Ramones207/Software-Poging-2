@@ -63,7 +63,7 @@ int ParseData(char* pString)
 					pack.y1 = atoi(pTok);
 				break;
 				case 4:
-					pack.kleur = VGA_COL_RED
+					pack.kleur = VGA_COL_RED;
 				break;
 				case 5:
 					pack.dikte = atoi(pTok);
