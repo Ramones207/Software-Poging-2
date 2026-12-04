@@ -11,10 +11,10 @@ int API_draw_text(int x_lup, int y_lup, int color, char *text, char *fontname, i
     for(int i = 0; text[i] != '\0'; i++)
     {
         int x = x_lup + i * 8;
-        for(int rij = 0; rij < 8; rij++)
+        for(int rij = 0; rij < 16; rij++)
         {
-            int bits = font8x8_basic[(int)text[i]][rij];
-            for(int col = 0; col < 8; col++)
+            int bits = font_custom[(int)text[i]][rij];
+            for(int col = 0; col < 16; col++)
             {
                 int mask = 1 << col;
                 if (bits & mask)
