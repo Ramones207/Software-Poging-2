@@ -4,6 +4,7 @@
 #include "Structure.h"
 
 //external functions
+extern int ParseData(char* pString);
 extern int getPackage(PACKAGE* pdata);
 
 //internal prototypes

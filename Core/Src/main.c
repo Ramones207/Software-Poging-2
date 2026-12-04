@@ -33,6 +33,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "Front.h"
+#include "Middle.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,7 +112,7 @@ int main(void)
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
   UB_VGA_FillScreen(VGA_COL_WHITE);
-  API_draw_text(100, 50, VGA_COL_BLACK, "Test Test", "font_custom", 1, 0, 0);
+  //API_draw_text(100, 50, VGA_COL_BLACK, "Test Test", "font_custom", 1, 0, 0);
   //API_draw_line(10, 200, 50, 40, VGA_COL_BLACK, 6, 0);
   // UB_VGA_SetPixel(10,10,10);
   // UB_VGA_SetPixel(0,0,0x00);
@@ -130,6 +131,8 @@ int main(void)
   while (1)
   {
     Communicatie();
+    
+    ParseData(Test_Buffer);
 
     input.command_execute_flag = FALSE; // Reset flag wanneer bericht klaar is. zodat er een nieuw bericht kan ontvangen worden.
     /* USER CODE END WHILE */
