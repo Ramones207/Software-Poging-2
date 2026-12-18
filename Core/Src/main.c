@@ -1,7 +1,3 @@
-
-
-
-
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -28,12 +24,12 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
-#include "Back.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "Front.h"
 #include "Middle.h"
+#include "Back.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -108,15 +104,17 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   UART_buffer_Init(); // Init UART-Buffer
-  
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2); 
   UB_VGA_Screen_Init(); // Init VGA-Screen
 
   UB_VGA_FillScreen(VGA_COL_WHITE);
-  //API_draw_text(100, 50, VGA_COL_BLACK, "Test Test", "font_custom", 1, 0, 0);
-  //API_draw_line(10, 200, 50, 40, VGA_COL_BLACK, 6, 0);
-  // UB_VGA_SetPixel(10,10,10);
-  // UB_VGA_SetPixel(0,0,0x00);
-  // UB_VGA_SetPixel(319,0,0x00);
+
+  
+  //API_draw_text(50, 100, VGA_COL_PINK, "Goedemiddag", "arial", 16, 0, 0);
+  //API_draw_text(50, 150, VGA_COL_RED, "Goedemiddag", "pirata", 16, 0, 0);
+  API_draw_circle(100, 50, 75, VGA_COL_YELLOW, 1);
+  API_draw_circle(100, 100, 75, VGA_COL_ORANGE, 1);
+
 
   // HAl wants a memory location to store the charachter it receives from the UART
   // We will pass it an array, but we will not use it. We declare our own variable in the interupt handler
@@ -128,16 +126,18 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+
   while (1)
   {
-    Communicatie();
-    
-    ParseData(Test_Buffer);
+      // Communicatie();
+      
+      // ParseData(Test_Buffer);
+  }
 
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  }
+  
   /* USER CODE END 3 */
 }
 

@@ -46,7 +46,6 @@ void UB_VGA_Screen_Init(void)
 
   // TIM1
   __HAL_TIM_ENABLE_DMA(&htim1, TIM_DMA_UPDATE);
-  __HAL_TIM_ENABLE(&htim1);
   HAL_DMA_Start_IT(&hdma_tim1_up, (uint32_t)&VGA_RAM1[0], VGA_GPIOE_ODR_ADDRESS, VGA_DISPLAY_X + 1);
 
   HAL_DMA_Init(&hdma_tim1_up);

@@ -21,15 +21,18 @@
 // Green (3bit) -> Bit4-Bit2
 // Blue  (2bit) -> Bit1-Bit0
 //--------------------------------------------------------------
-#define  VGA_COL_BLACK          0x00
-#define  VGA_COL_BLUE           0x03
-#define  VGA_COL_GREEN          0x1C
-#define  VGA_COL_RED            0xE0
-#define  VGA_COL_WHITE          0xFF
+#define  VGA_COL_BLACK          0x00   // #000000
+#define  VGA_COL_BLUE           0x03   // #0000FF
+#define  VGA_COL_GREEN          0x1C   // #00FF00
+#define  VGA_COL_RED            0xE0   // #FF0000
+#define  VGA_COL_WHITE          0xFF   // #FFFFFF
 
-#define  VGA_COL_CYAN           0x1F
-#define  VGA_COL_MAGENTA        0xE3
-#define  VGA_COL_YELLOW         0xFC
+#define  VGA_COL_CYAN           0x1F   // #00FFFF
+#define  VGA_COL_MAGENTA        0xE3   // #FF00FF
+#define  VGA_COL_YELLOW         0xFC   // #FFFF00
+#define  VGA_COL_ORANGE         0xF0   // #FF9200
+#define  VGA_COL_PINK           0xF2   // #FF92AA
+#define  VGA_COL_PURPLE         0x82   // #9200AA
 
 
 
@@ -88,8 +91,7 @@ extern uint8_t VGA_RAM1[(VGA_DISPLAY_X+1)*VGA_DISPLAY_Y];
 
 #define  VGA_TIM2_HSYNC_IMP        320  // HSync-length (3,81us)
 #define  VGA_TIM2_HTRIGGER_START   480  // HSync+BackPorch (5,71us)
-#define  VGA_TIM2_DMA_DELAY         37  // ease the delay when DMA START (Optimization = none)
-// #define  VGA_TIM2_DMA_DELAY         30  // ease the delay when DMA START (Optimization = -O1)
+#define  VGA_TIM2_DMA_DELAY        200  // prepare the DMA before the pixel-clock trigger
 
 
 //--------------------------------------------------------------
