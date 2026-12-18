@@ -114,6 +114,8 @@ int main(void)
   //API_draw_text(50, 150, VGA_COL_RED, "Goedemiddag", "pirata", 16, 0, 0);
   API_draw_circle(100, 50, 75, VGA_COL_YELLOW, 1);
   API_draw_circle(100, 100, 75, VGA_COL_ORANGE, 1);
+  API_draw_rectangle(100, 50, 75, 40, VGA_COL_PURPLE, 0, 0, 0);
+  API_draw_rectangle(100, 100, 75, 40, VGA_COL_RED, 1, 1, VGA_COL_BLUE);
 
 
   // HAl wants a memory location to store the charachter it receives from the UART

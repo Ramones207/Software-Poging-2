@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <sys/_intsup.h>
 
-// Functie voor het invoegen van teskt
 #include "Font.h"
 #include "Font_Arial.h"
 #include "Font_Pirata.h"
@@ -55,60 +54,80 @@ int API_draw_text(int x_lup, int y_lup, int color, char *text,
 
 void API_draw_line(int x_1, int y_1, int x_2, int y_2, int color, int weight, int reserved)
 {
-    float yFloat = y_1;
-    float xFloat = x_1;
-    int xp, yp;
     int temp;
-    int offset = weight/2;
 
-    if (x_2 < x_1)
-    {
-        temp = x_1;
-        x_1 = x_2;
-        x_2 = temp;
-    }
+    if (weight < 1) weight = 1;
+    weight |= 1;                
+    int offset = weight / 2;    
 
-    if (y_2 < y_1)
-    {
-        temp = y_1;
-        y_1 = y_2;
-        y_2 = temp;
-    }
+    int dx = abs(x_2 - x_1);
+    int dy = abs(y_2 - y_1);
 
-    if (abs(y_2-y_1) < abs(x_2-x_1))
+    if (dx >= dy)
     {
-        float rc = 1.0f*(y_2-y_1)/(x_2-x_1);
-        for(xp=x_1; xp<=x_2; xp++)
+        if (x_2 < x_1)          
         {
-            for (int i = 0; i < weight; i++)
-            {
-                yp = round(yFloat);
-                UB_VGA_SetPixel(xp, yp - offset + i, color);
-            }
-                yFloat = (yFloat + rc);
-            
+            temp = x_1; x_1 = x_2; x_2 = temp;
+            temp = y_1; y_1 = y_2; y_2 = temp;
+        }
+
+        float rc = (dx == 0) ? 0.0f : (float)(y_2 - y_1) / (x_2 - x_1);
+        float yFloat = y_1;
+
+        for (int xp = x_1; xp <= x_2; xp++)
+        {
+            int yp = (int)lroundf(yFloat);
+            for (int i = -offset; i <= offset; i++)
+                UB_VGA_SetPixel(xp, yp + i, color);
+            yFloat += rc;
         }
     }
     else
     {
-        
-        float rc = 1.0f*(x_2-x_1)/(y_2-y_1);
-        for(yp=y_1; yp<=y_2; yp++)
+        if (y_2 < y_1)
         {
-            for (int i = 0; i < weight; i++)
-            {
-                xp = round(xFloat);
-                UB_VGA_SetPixel(xp - offset + i, yp, color);
-               
-            }
-             xFloat = (xFloat + rc);
+            temp = x_1; x_1 = x_2; x_2 = temp;
+            temp = y_1; y_1 = y_2; y_2 = temp;
+        }
+
+        float rc = (float)(x_2 - x_1) / (y_2 - y_1);
+        float xFloat = x_1;
+
+        for (int yp = y_1; yp <= y_2; yp++)
+        {
+            int xp = (int)lroundf(xFloat);
+            for (int i = -offset; i <= offset; i++)
+                UB_VGA_SetPixel(xp + i, yp, color);
+            xFloat += rc;
         }
     }
 }
 
 int API_draw_rectangle(int x, int y, int width, int height, int color, int filled, int reserved, int reserved1)
 {
+    int x_links = x - width / 2;
+    int y_boven = y - height / 2;
+    int x_rechts = x_links + width - 1;
+    int y_onder = y_boven + height - 1;
 
+    if (filled)
+    {
+        for (int rij = y_boven + 1; rij <= y_onder - 1; rij++)
+            API_draw_line(x_links + 1, rij, x_rechts - 1, rij, color, 1, 0);
+
+        API_draw_line(x_links - reserved / 2,  y_boven, x_rechts + reserved / 2, y_boven, reserved1, reserved, 0);   /* boven  */
+        API_draw_line(x_links - reserved / 2,  y_onder, x_rechts + reserved / 2, y_onder, reserved1, reserved, 0);   /* onder  */
+        API_draw_line(x_links,  y_boven, x_links,  y_onder, reserved1, reserved, 0);   /* links  */
+        API_draw_line(x_rechts, y_boven, x_rechts, y_onder, reserved1, reserved, 0);   /* rechts */
+    }
+    else
+
+    {
+        API_draw_line(x_links,  y_boven, x_rechts, y_boven, color, 1, 0);   /* boven  */
+        API_draw_line(x_links,  y_onder, x_rechts, y_onder, color, 1, 0);   /* onder  */
+        API_draw_line(x_links,  y_boven, x_links,  y_onder, color, 1, 0);   /* links  */
+        API_draw_line(x_rechts, y_boven, x_rechts, y_onder, color, 1, 0);   /* rechts */
+    }
 }
 
 int API_draw_bitmap(int x_lup, int y_lup, int bm_nr)
